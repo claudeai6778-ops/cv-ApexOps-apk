@@ -1,0 +1,6 @@
+{
+  "name": "Apex Ops",
+  "description": "Tactical 3D-rendered landscape FPS with offline bot multiplayer, online multiplayer rooms, Gunsmith loadouts & attachments, realistic operators, custom HUD/graphics settings, VFX, and procedural audio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

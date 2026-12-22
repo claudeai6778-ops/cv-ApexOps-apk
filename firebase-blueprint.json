@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated operator career profile and progression stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "callsign": { "type": "string", "description": "Player callsign (2-20 chars)." },
+        "operatorId": { "type": "string", "description": "Active operator ID." },
+        "level": { "type": "integer", "description": "Career rank level (>= 1)." },
+        "xp": { "type": "integer", "description": "Total career XP (>= 0)." },
+        "kills": { "type": "integer", "description": "Total career kills (>= 0)." },
+        "deaths": { "type": "integer", "description": "Total career deaths (>= 0)." },
+        "wins": { "type": "integer", "description": "Total career wins (>= 0)." },
+        "matches": { "type": "integer", "description": "Total matches completed (>= 0)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on last update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "callsign", "operatorId", "level", "xp", "kills", "deaths", "wins", "matches", "createdAt", "updatedAt"]
+    },
+    "LoadoutConfig": {
+      "title": "LoadoutConfig",
+      "description": "Cloud-synced Gunsmith loadout slot with weapon attachments.",
+      "type": "object",
+      "properties": {
+        "slotIndex": { "type": "integer", "description": "Loadout slot index (0-2)." },
+        "name": { "type": "string", "description": "Custom loadout title (1-24 chars)." },
+        "primaryWeaponId": { "type": "string" },
+        "primaryMuzzle": { "type": "string" },
+        "primaryOptic": { "type": "string" },
+        "primaryUnderbarrel": { "type": "string" },
+        "primaryMag": { "type": "string" },
+        "primaryCamo": { "type": "string" },
+        "secondaryWeaponId": { "type": "string" },
+        "secondaryMuzzle": { "type": "string" },
+        "secondaryOptic": { "type": "string" },
+        "secondaryCamo": { "type": "string" },
+        "operatorId": { "type": "string" },
+        "lethalId": { "type": "string" },
+        "perkId": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on save (FieldValue.serverTimestamp())." }
+      },
+      "required": ["slotIndex", "name", "primaryWeaponId", "primaryMuzzle", "primaryOptic", "primaryUnderbarrel", "primaryMag", "primaryCamo", "secondaryWeaponId", "secondaryMuzzle", "secondaryOptic", "secondaryCamo", "operatorId", "lethalId", "perkId", "updatedAt"]
+    },
+    "MatchRoom": {
+      "title": "MatchRoom",
+      "description": "Online multiplayer match lobby and live score state.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "Short join code (4-10 chars)." },
+        "name": { "type": "string", "description": "Room display name (2-32 chars)." },
+        "hostUserId": { "type": "string", "description": "UID of the player who created the room." },
+        "mapId": { "type": "string", "enum": ["KILLHOUSE", "OUTPOST", "NIGHT_DOCK"] },
+        "mode": { "type": "string", "enum": ["TDM", "FFA"] },
+        "status": { "type": "string", "enum": ["WAITING", "PLAYING", "FINISHED"] },
+        "maxPlayers": { "type": "integer", "description": "Max players allowed (2-8)." },
+        "scoreLimit": { "type": "integer", "description": "Target elimination score (10-50)." },
+        "alphaScore": { "type": "integer" },
+        "bravoScore": { "type": "integer" },
+        "memberUids": { "type": "array", "description": "Bounded list of joined UIDs (max 8)." },
+        "botsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["roomCode", "name", "hostUserId", "mapId", "mode", "status", "maxPlayers", "scoreLimit", "alphaScore", "bravoScore", "memberUids", "botsEnabled", "createdAt", "updatedAt"]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "Real-time replicated player state within an online multiplayer room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "callsign": { "type": "string" },
+        "team": { "type": "string", "enum": ["ALPHA", "BRAVO"] },
+        "operatorId": { "type": "string" },
+        "weaponId": { "type": "string" },
+        "posX": { "type": "number" },
+        "posY": { "type": "number" },
+        "posZ": { "type": "number" },
+        "yaw": { "type": "number" },
+        "pitch": { "type": "number" },
+        "hp": { "type": "integer" },
+        "alive": { "type": "boolean" },
+        "crouching": { "type": "boolean" },
+        "sliding": { "type": "boolean" },
+        "firing": { "type": "boolean" },
+        "kills": { "type": "integer" },
+        "deaths": { "type": "integer" },
+        "score": { "type": "integer" },
+        "memberUids": { "type": "array", "description": "Denormalized room member UIDs (max 8)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on sync tick (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "callsign", "team", "operatorId", "weaponId", "posX", "posY", "posZ", "yaw", "pitch", "hp", "alive", "crouching", "sliding", "firing", "kills", "deaths", "score", "memberUids", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private operator profile and career stats owned strictly by userId."
+    },
+    "/users/{userId}/loadouts/{loadoutId}": {
+      "schema": { "$ref": "LoadoutConfig" },
+      "description": "Custom Gunsmith loadouts owned strictly by userId."
+    },
+    "/match_rooms/{roomId}": {
+      "schema": { "$ref": "MatchRoom" },
+      "description": "Online multiplayer match lobbies and live scores."
+    },
+    "/match_rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "RoomPlayer" },
+      "description": "Real-time player transforms, animation flags, and match scores inside a room."
+    }
+  }
+}

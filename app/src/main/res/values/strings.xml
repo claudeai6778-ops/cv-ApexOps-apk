@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Apex Ops</string>
+    <string name="mode_offline">OFFLINE OPS</string>
+    <string name="mode_online">ONLINE MP</string>
+    <string name="action_deploy">DEPLOY</string>
+    <string name="action_loadout">LOADOUT</string>
+    <string name="action_settings">SETTINGS</string>
+    <string name="action_operators">OPERATORS</string>
+    <string name="action_resume">RESUME</string>
+    <string name="action_leave_match">LEAVE MATCH</string>
+    <string name="action_play_again">PLAY AGAIN</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">SIGN OUT</string>
+    <string name="cd_operator_portrait">Operator portrait</string>
+    <string name="cd_weapon_preview">Weapon preview</string>
+    <string name="cd_fire_button">Fire weapon</string>
+    <string name="cd_ads_button">Aim down sights</string>
+    <string name="cd_reload_button">Reload weapon</string>
+    <string name="cd_jump_button">Jump</string>
+    <string name="cd_crouch_button">Crouch or slide</string>
+    <string name="cd_swap_button">Swap weapon</string>
+    <string name="cd_grenade_button">Throw frag grenade</string>
+    <string name="cd_pause_button">Pause match</string>
+</resources>
